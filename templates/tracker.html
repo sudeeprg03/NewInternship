@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>History Tracker</title>
+  <style>
+    body{font-family:Arial;margin:0;background:#eef2f6}
+    .top{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 6px rgba(0,0,0,0.05)}
+    .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #eee}
+    .container{max-width:900px;margin:24px auto;padding:0 16px}
+    .card{background:#fff;padding:16px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    form input, form textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:6px}
+    button{padding:10px 12px;background:#007bff;color:#fff;border:none;border-radius:6px;cursor:pointer}
+    .row{display:flex;gap:12px;align-items:center}
+    ul{list-style:none;padding:0;margin:0}
+    li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-bottom:1px solid #f0f0f0}
+    .meta{font-size:0.9em;color:#666}
+    .controls{margin-left:auto;display:flex;gap:8px}
+    .smallbtn{background:#ffc107;border:none;padding:6px 8px;border-radius:6px;cursor:pointer}
+    .delbtn{background:#dc3545;color:#fff;border:none;padding:6px 8px;border-radius:6px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <img src="{{ url_for('uploaded_file', filename=photo) if photo else url_for('static', filename='uploads/default-avatar.png') }}" class="avatar" alt="avatar">
+    <div>Welcome, <strong>{{ username }}</strong></div>
+    <div style="margin-left:auto">
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h3>Add new entry</h3>
+      <form method="post">
+        <input name="entry" placeholder="Entry text" required>
+        <input name="assigned" placeholder="Assign to (optional)">
+        <button type="submit">Add</button>
+      </form>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="card">
+      <h3>History</h3>
+      <ul>
+        {% for e in entries %}
+          <li>
+            <img src="{{ url_for('uploaded_file', filename=e['creator_photo']) if e['creator_photo'] else url_for('static', filename='uploads/default-avatar.png') }}" style="width:48px;height:48px;border-radius:50%;object-fit:cover">
+            <div>
+              <div><strong>{{ e['entry'] }}</strong></div>
+              <div class="meta">Assigned to: {{ e['assigned'] or '—' }} • Created by: {{ e['creator'] or '—' }}{% if e['edited_by'] and e['edited_by'] != e['user_id'] %} • Edited by: {{ e['editor_name'] or '—' }}{% endif %}</div>
+              <div class="meta">Created: {{ e['created_at'] }}</div>
+              {% if e['updated_at'] and e['updated_at'] != e['created_at'] %}
+                <div class="meta">Updated: {{ e['updated_at'] }}</div>
+              {% endif %}
+            </div>
+            <div class="controls">
+              <form method="get" action="{{ url_for('edit', hid=e['id']) }}"><button class="smallbtn">Edit</button></form>
+              <form method="post" action="{{ url_for('delete', hid=e['id']) }}" onsubmit="return confirm('Delete this entry?');"><button class="delbtn">Delete</button></form>
+            </div>
+          </li>
+        {% else %}
+          <li>No entries yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Login - HistoryTracker</title>
+  <style>
+    body{font-family:Arial;margin:0;padding:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#f4f6f8}
+    .card{background:#fff;padding:20px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.08);width:360px}
+    h2{text-align:center;margin:0 0 12px}
+    input{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:6px}
+    button{width:100%;padding:10px;background:#007bff;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-top:8px}
+    .small{font-size:0.9em;margin-top:8px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Login</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div style="background:#fffbeb;padding:8px;border-radius:6px;margin-bottom:8px;color:#8a6d3b">
+        {% for m in messages %} <div>{{ m }}</div> {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <form method="post">
+      <input name="username" placeholder="Username" required>
+      <input name="password" placeholder="Password" type="password" required>
+      <button type="submit">Login</button>
+    </form>
+    <div class="small">New user? <a href="{{ url_for('register') }}">Register here</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - History Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="navbar">
+    <span>Welcome, {{ username }}</span>
+    <a href="{{ url_for('add_entry') }}">Add Entry</a>
+    <a href="{{ url_for('see_history') }}">See History</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+
+  <div class="container">
+    <h2>Your Entries</h2>
+    {% if entries %}
+      <ul class="entries">
+        {% for e in entries %}
+          <li>
+            <strong>{{ e['title'] }}</strong> — {{ e['content'] }}  
+            <small>(Edited by {{ e['edited_by'] }} on {{ e['timestamp'] }})</small>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No entries yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

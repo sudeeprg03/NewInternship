@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Entry</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="navbar">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('history') }}">See History</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+
+  <div class="container">
+    <h2>Add New Entry</h2>
+    <form method="POST">
+      <label>Title</label><br>
+      <input type="text" name="title" required><br><br>
+      <label>Content</label><br>
+      <textarea name="content" required></textarea><br><br>
+      <button type="submit">Save</button>
+    </form>
+  </div>
+</body>
+</html>
